@@ -15,7 +15,7 @@
 # Pulled from Amazon's public mirror of Docker Hub's official images, as
 # backend/Dockerfile is, because Docker Hub refuses anonymous pulls from shared
 # builders such as Railway's.
-FROM public.ecr.aws/docker/library/postgres:18-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873
+FROM public.ecr.aws/docker/library/postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
 
 # AWS CLI v2 from Alpine's own packages, as Railway's backup guide does.
 # curl sends the heartbeat pings (see ALERTING.md); the base image has
