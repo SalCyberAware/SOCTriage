@@ -8,7 +8,7 @@ uvicorn==0.55.0
 # HTTP layer: anthropic 1.x runs on httpx2, which arrives transitively.
 httpx==0.29.0
 python-dotenv==1.2.4
-anthropic==1.13.0
+anthropic==2.17.0
 pydantic==2.14.4
 # Held on the 2.0 line. SQLAlchemy 2.1 changed the default driver for a bare
 # postgresql:// URL from psycopg2 to psycopg (v3), which is not installed, and
