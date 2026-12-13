@@ -6,8 +6,8 @@
 # 2026 silent failure in the first place.
 #
 # Shape of the config, per the plan's Tier 2 grouping rules:
-#   - non-major backend updates      -> one grouped PR per week
-#   - non-major frontend updates     -> one grouped PR per week
+#   - non-major backend updates      -> one grouped PR per month
+#   - non-major frontend updates     -> one grouped PR per month
 #   - GitHub Actions bumps           -> one grouped PR per month
 #   - major bumps                    -> one PR per package, never grouped,
 #                                       because a major is a reading task
@@ -31,9 +31,9 @@
 # job (eslint + vite build + vitest) and backend ruff/mypy on 2026-09-18, so
 # both surfaces are now covered and the gate is satisfied.
 #
-# Scheduling is staggered across the three repos -- PromptShield Monday,
-# ThreatScan Tuesday, SOCTriage Wednesday -- so a quiet week does not arrive as
-# one Monday pile.
+# Version updates run monthly (moved from weekly on 2026-12-13 to cut PR
+# volume). Security updates do not follow this schedule: Dependabot opens
+# them as soon as an advisory lands, whatever the interval.
 
 version: 2
 
@@ -48,8 +48,7 @@ updates:
   - package-ecosystem: "uv"
     directory: "/backend"
     schedule:
-      interval: "weekly"
-      day: "wednesday"
+      interval: "monthly"
       time: "06:00"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 3
@@ -90,8 +89,7 @@ updates:
   - package-ecosystem: "docker"
     directory: "/backend"
     schedule:
-      interval: "weekly"
-      day: "wednesday"
+      interval: "monthly"
       time: "06:00"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 1
@@ -115,8 +113,7 @@ updates:
   - package-ecosystem: "docker"
     directory: "/ops/pg-backup"
     schedule:
-      interval: "weekly"
-      day: "wednesday"
+      interval: "monthly"
       time: "06:00"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 1
@@ -131,8 +128,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
-      interval: "weekly"
-      day: "wednesday"
+      interval: "monthly"
       time: "06:00"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 3
