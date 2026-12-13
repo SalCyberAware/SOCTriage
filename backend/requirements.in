@@ -1,8 +1,8 @@
 # Production dependency RANGES, the source of the lock. Edit this file, then
 # regenerate backend/requirements.txt (the hashed lock Railway and CI install):
 #   uv pip compile requirements.in --universal --python-version 3.11 --generate-hashes -o requirements.txt
-fastapi==0.165.2
-uvicorn==0.55.0
+fastapi==0.166.0
+uvicorn==0.56.0
 # Used directly by services/enrichment.py for the ThreatScan calls, and by
 # starlette's TestClient (which caps it below 0.29). NOT the Anthropic SDK's
 # HTTP layer: anthropic 1.x runs on httpx2, which arrives transitively.
