@@ -119,6 +119,8 @@ SOCTriage is a fast first-pass triage layer: paste an IOC, get enriched intel fr
 POST   /api/triage              Submit IOC for enrichment + AI report + case creation   [token]
 GET    /api/cases               List the caller's cases                                [scoped]
 GET    /api/cases/{id}          Get single case with full timeline                     [scoped]
+GET    /api/export/cases        Export the caller's cases as JSON lines (SIEM)         [scoped]
+GET    /api/export/cases/{id}   Export one case as a JSON line                         [scoped]
 PATCH  /api/cases/{id}/status   Update case status                                     [owner or key]
 PATCH  /api/cases/{id}/note     Add analyst note                                       [owner or key]
 PATCH  /api/cases/{id}/close    Close case with resolution                             [owner or key]
@@ -196,6 +198,8 @@ the cases they open. The operator's **API key** reaches every case.
 | `POST /api/triage` | **Required.** The new case is owned by this token | Not enough on its own: a token is still required | `401` |
 | `GET /api/cases` | Only this token's cases | Every case | `[]` |
 | `GET /api/cases/{id}` | This token's case; any other id is `404` | Any case | `404` |
+| `GET /api/export/cases` | Only this token's cases | Every case | Empty |
+| `GET /api/export/cases/{id}` | This token's case; any other id is `404` | Any case | `404` |
 | `GET /api/dashboard` | Counts this token's cases only | Counts every case | All zero |
 | `PATCH /api/cases/{id}/status`, `/note`, `/close` | This token's case; any other id is `404` | Any case | `401` |
 | `GET /health` | Not needed | Not needed | Open |

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
 import audit
@@ -12,6 +12,7 @@ from auth import (
 from limits import LimitRejectedError, build_limiter, client_ip
 from models import MAX_NOTE_SCHEMA_CHARS, AlertIntake, CaseStatus, TriageResponse
 from services.ai_engine import generate_report
+from services.case_export import to_json_line, to_json_lines
 from services.case_manager import ALL_CASES, CaseScope, case_manager
 from services.enrichment import enrich_ioc, ioc_matches_type
 
@@ -194,6 +195,34 @@ async def get_case(case_id: str, request: Request):
     if not case:
         raise HTTPException(status_code=404, detail="Case not found")
     return case
+
+
+# JSON lines export for a SIEM (services/case_export.py has the record shape).
+# Same access as the reads above: scoped to the caller, never 401, another
+# owner's case is the same 404 as a missing one. Read only, like them.
+EXPORT_MEDIA_TYPE = "application/x-ndjson"
+
+
+def _export_response(body: str, filename: str) -> Response:
+    return Response(
+        content=body,
+        media_type=EXPORT_MEDIA_TYPE,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.get("/export/cases")
+async def export_cases(request: Request) -> Response:
+    cases = case_manager.list_cases(_scope(resolve_caller(request)))
+    return _export_response(to_json_lines(cases), "soctriage-cases.jsonl")
+
+
+@router.get("/export/cases/{case_id}")
+async def export_case(case_id: str, request: Request) -> Response:
+    case = case_manager.get_case(case_id, _scope(resolve_caller(request)))
+    if not case:
+        raise HTTPException(status_code=404, detail="Case not found")
+    return _export_response(to_json_line(case), f"soctriage-case-{case.case_id}.jsonl")
 
 
 @router.patch("/cases/{case_id}/status")
